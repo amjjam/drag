@@ -277,7 +277,7 @@ private:
     double earth_radius_;
     const double albedo_coeff_ = 0.30;
     const double solar_const_ = 1361.0;
-    const double c_ = 299792458;
+    const double c_ = 299792458.0;
 };
 
 class KnockeEarthRadiationAccel : public AccelModel {

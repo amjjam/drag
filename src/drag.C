@@ -4,7 +4,7 @@
 // =============================
 // Time Management (Epoch)
 // =============================
-
+ 
 Epoch::Epoch() : jd_utc_(0.0) {}
 
 Epoch::Epoch(double jd_utc) : jd_utc_(jd_utc) {}

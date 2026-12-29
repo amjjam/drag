@@ -1,10 +1,10 @@
 # Compiler, MODIFIED
 CXX = g++
-CXXFLAGS = -std=c++17 -O2 -fPIC -Iinclude -I/usr/local/include
+CXXFLAGS = -std=c++17 -O2 -fPIC -Iinclude -I/usr/local/include -I/usr/include/eigen3
 
 # Source and object files
-SRC = src/drag.cpp
-OBJ = $(SRC:.cpp=.o)
+SRC = src/drag.C
+OBJ = $(SRC:.C=.o)
 
 # Output shared library
 LIB = libdrag.so
@@ -13,7 +13,7 @@ LIB = libdrag.so
 all: $(LIB)
 
 # Compile source to object
-%.o: %.cpp
+%.o: %.C
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Link shared library, MODIFIED
@@ -36,7 +36,3 @@ install: $(LIB)
 # Copy public header(s) to flat include
 	cp include/drag.H /opt/drag/include/
 	cp include/SunMoonEphemeris.H /opt/drag/include/
-
-# Copy Eigen headers
-	cp -r include/Eigen /opt/drag/include/
-
